@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Concierge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background-color: #0d2218; }
+body {
+    font-family: 'Jost', Arial, sans-serif;
+    background-color: #0d2218 !important;
+    color: #f2efe8;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #0d2218;
+    border-bottom: 1px solid #c9a96e;
+}
+.logo { display: flex; align-items: center; }
+.logo img { height: 35px; width: auto; }
+.navbar a {
+    color: #f2efe8;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.navbar a:hover { color: #c9a96e; }
+header {
+    text-align: center;
+    padding: 120px 20px;
+    background-color: #0d2218;
+}
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 400;
+    color: #c9a96e;
+}
+header p { max-width: 700px; margin: 15px auto; }
+.btn {
+    background-color: #c9a96e;
+    padding: 15px 40px;
+    color: #1a3828;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Jost', Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+.services-overview {
+    background-color: #f2efe8;
+    color: #333;
+    padding: 80px 20px;
+}
+.services-overview h2 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: #1a3828;
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+}
+.services-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.card {
+    width: calc(50% - 13px);
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e0dbd0;
+}
+@media (max-width: 768px) {
+    .card { width: 100%; }
+}
+.card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a3828;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e0dbd0;
+    padding-bottom: 10px;
+}
+.card ul { list-style: disc; padding-left: 18px; }
+.card ul li {
+    font-size: 13.5px;
+    color: #444;
+    line-height: 1.9;
+    font-weight: 300;
+}
+.card .apply-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1a3828;
+    text-decoration: none;
+    font-weight: 500;
+}
+.card .apply-link:hover { color: #c9a96e; }
+footer {
+    background-color: #0d2218;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #c9a96e;
+    color: #c9a96e;
+}
+.page { display: none; }
+.page.active { display: block; }
+.form-header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background-color: #0d2218;
+}
+.form-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-weight: 400;
+    color: #c9a96e;
+}
+.form-section { background-color: #f2efe8; padding: 60px 20px; }
+.form-wrap {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid #e0dbd0;
+}
+.form-wrap label { display: block; font-size: 12px; margin-top: 18px; }
+.form-wrap input, .form-wrap select { width: 100%; padding: 12px; }
+.form-wrap .submit-wrap { margin-top: 28px; }
+.back-wrap { text-align: center; padding: 20px; }
+.type-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 28px;
+    border: 1px solid #e0dbd0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.type-toggle button {
+    flex: 1;
+    padding: 12px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: 'Jost', Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888;
+    transition: background 0.2s, color 0.2s;
+}
+.type-toggle button.active { background: #1a3828; color: #c9a96e; }
+.form-group { display: none; }
+.form-group.active { display: block; }
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #e0dbd0;
+    font-family: 'Jost', Arial, sans-serif;
+    font-size: 13px;
+}
+.form-group label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #555;
+    margin-top: 18px;
+}
+.form-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #1a3828;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<div id="mainPage" class="page active">
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.jpeg.png">
+    <span>Repatriation Hub</span>
+  </div>
+</nav>
+
+<header>
+  <h1>Private Exit Concierge</h1>
+  <p>Discrete, end-to-end repatriation management for individuals, families, and businesses</p>
+  <a href="#" class="btn" onclick="showForm()">Book a Call</a>
+</header>
+
+<section class="services-overview">
+  <h2>Services Overview</h2>
+  <div class="services-grid">
+
+```
+<div class="card">
+  <h3>Immigration &amp; Government Liaison</h3>
+  <ul>
+    <li>Family visa cancellation</li>
+    <li>Dependent visa cancellation</li>
+    <li>Domestic worker visa processing</li>
+    <li>PRO services</li>
+    <li>Document attestation</li>
+    <li>Legalization support</li>
+    <li>Exit documentation coordination</li>
+  </ul>
+  <a href="#" class="apply-link" onclick="showImmigrationForm(); return false;">Apply Here &#8594;</a>
+</div>
+
+<div class="card">
+  <h3>Private Travel &amp; Departure Logistics</h3>
+  <ul>
+    <li>Commercial flight booking</li>
+    <li>Charter aircraft arrangements</li>
+    <li>Executive airport transfers</li>
+    <li>Oman border transfer coordination</li>
+    <li>Travel itinerary management</li>
+    <li>Hotel reservations before departure</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Pet Relocation &amp; Welfare</h3>
+  <ul>
+    <li>Pet boarding</li>
+    <li>Adoption support</li>
+    <li>International pet relocation</li>
+    <li>Veterinary coordination</li>
+    <li>Export/import paperwork</li>
+    <li>Travel crate and route planning</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Household &amp; Personal Effects</h3>
+  <ul>
+    <li>Packing and inventory</li>
+    <li>Storage solutions</li>
+    <li>International shipping</li>
+    <li>Furniture disposal or sale coordination</li>
+    <li>Fine item handling</li>
+    <li>Customs support</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Property &amp; Lifestyle Exit Management</h3>
+  <ul>
+    <li>Lease cancellation support</li>
+    <li>Ejari cancellation coordination</li>
+    <li>Utility deactivation support</li>
+    <li>Property final management</li>
+    <li>Property sale coordination</li>
+    <li>Handover inspections</li>
+    <li>Cleaning and maintenance arrangements</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Mobility &amp; Ground Support</h3>
+  <ul>
+    <li>Chauffeur and transfer service</li>
+    <li>Car rental</li>
+    <li>Vehicle sale support</li>
+    <li>Vehicle deregistration coordination</li>
+    <li>Pickup/dropoff for family members or staff</li>
+  </ul>
+</div>
+```
+
+  </div>
+</section>
+
+<footer>
+  <p>care@repatriationhub.ae</p>
+</footer>
+
+</div>
+
+<!-- GENERAL FORM PAGE -->
+
+<div id="formPage" class="page">
+<div class="form-header"><h1>Application Form</h1></div>
+<div class="back-wrap">
+  <a href="#" onclick="showMain()" class="btn">&#8592; Back</a>
+</div>
+<div class="form-section">
+  <div class="form-wrap">
+    <form onsubmit="handleSubmit(event)">
+      <label>Full Name</label>
+      <input type="text" required>
+      <label>Email</label>
+      <input type="email" required>
+      <label>Phone</label>
+      <input type="tel" required>
+      <div class="submit-wrap">
+        <button class="btn">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+
+<!-- IMMIGRATION FORM PAGE -->
+
+<div id="immigrationFormPage" class="page">
+<div class="form-header"><h1>Immigration &amp; Government Liaison</h1></div>
+<div class="back-wrap">
+  <a href="#" onclick="showMain()" class="btn">&#8592; Back</a>
+</div>
+<div class="form-section">
+  <div class="form-wrap">
+    <p class="form-section-title">Select Application Type</p>
+    <div class="type-toggle">
+      <button id="btnIndividual" class="active" onclick="switchType('individual')">Individual</button>
+      <button id="btnBusiness" onclick="switchType('business')">Business</button>
+    </div>
+    <form onsubmit="handleImmigrationSubmit(event)">
+      <div id="individualGroup" class="form-group active">
+        <label>Full Name</label>
+        <input type="text" id="ind_name" placeholder="Enter your full name">
+        <label>Nationality</label>
+        <input type="text" id="ind_nationality" placeholder="Enter your nationality">
+        <label>Email</label>
+        <input type="email" id="ind_email" placeholder="Enter your email">
+        <label>Phone</label>
+        <input type="tel" id="ind_phone" placeholder="Enter your phone number">
+      </div>
+      <div id="businessGroup" class="form-group">
+        <label>Company Name</label>
+        <input type="text" id="biz_company" placeholder="Enter your company name">
+        <label>Email</label>
+        <input type="email" id="biz_email" placeholder="Enter your email">
+        <label>Phone Number</label>
+        <input type="tel" id="biz_phone" placeholder="Enter your phone number">
+        <label>Address</label>
+        <input type="text" id="biz_address" placeholder="Enter your address">
+      </div>
+      <div class="submit-wrap">
+        <button type="submit" class="btn">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+
+<script>
+function showForm() {
+  document.getElementById('mainPage').classList.remove('active');
+  document.getElementById('formPage').classList.add('active');
+}
+function showImmigrationForm() {
+  document.getElementById('mainPage').classList.remove('active');
+  document.getElementById('immigrationFormPage').classList.add('active');
+}
+function showMain() {
+  document.getElementById('formPage').classList.remove('active');
+  document.getElementById('immigrationFormPage').classList.remove('active');
+  document.getElementById('mainPage').classList.add('active');
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  alert("Application submitted successfully!");
+}
+function switchType(type) {
+  if (type === 'individual') {
+    document.getElementById('individualGroup').classList.add('active');
+    document.getElementById('businessGroup').classList.remove('active');
+    document.getElementById('btnIndividual').classList.add('active');
+    document.getElementById('btnBusiness').classList.remove('active');
+  } else {
+    document.getElementById('businessGroup').classList.add('active');
+    document.getElementById('individualGroup').classList.remove('active');
+    document.getElementById('btnBusiness').classList.add('active');
+    document.getElementById('btnIndividual').classList.remove('active');
+  }
+}
+function handleImmigrationSubmit(e) {
+  e.preventDefault();
+  alert("Immigration application submitted successfully!");
+}
+</script>
+
+</body>
+</html>
